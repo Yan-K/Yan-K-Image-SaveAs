@@ -1,4 +1,10 @@
 (() => {
+  // Without the extension APIs (a copy left over from a reloaded or removed extension,
+  // or a frame the browser gives a restricted context) there is nothing this script can do.
+  let alive = false;
+  try { alive = !!(chrome.runtime && chrome.runtime.id && chrome.storage && chrome.storage.sync); } catch {}
+  if (!alive) return;
+
   // A reloaded extension re-injects this script; make any older copy stand down. A copy from
   // this same extension shares our isolated world; an orphaned one (extension reloaded) only
   // hears the DOM event, which it obeys only once its own extension context is gone.
@@ -234,6 +240,21 @@
     // Reddit
     if (host === 'preview.redd.it') return { url: `https://i.redd.it${u.pathname}` };
 
+    // Plurk: mx_<id>.jpg is a 200px thumbnail. The original is <id> with its own
+    // extension, which the thumbnail doesn't tell, so prepare() checks which one exists.
+    if (host === 'images.plurk.com') {
+      const m = u.pathname.match(/^\/(?:mx_|tn_|tx_)([A-Za-z0-9]+)\.\w+$/);
+      if (m) {
+        const [first, ...rest] = ['jpg', 'png', 'gif'].map(e => `https://images.plurk.com/${m[1]}.${e}`);
+        return { url: first, fallbacks: rest, probe: true };
+      }
+    }
+    // Plurk avatars: <uid>-medium44.gif (45px) -> <uid>-big44.jpg
+    if (host === 'avatars.plurk.com') {
+      const m = u.pathname.match(/^\/(\d+)-(?:small|medium)(\d*)\.\w+$/);
+      if (m) return { url: `https://avatars.plurk.com/${m[1]}-big${m[2]}.jpg` };
+    }
+
     // Instagram / Facebook CDN URLs are signed and can't be rewritten;
     // the largest srcset candidate (picked above) is already the full-size file.
 
@@ -289,6 +310,19 @@
     });
   }
 
+  // first URL in the list that loads as an image (checked in parallel), or null
+  function firstLoadable(urls, timeout = 8000) {
+    const tries = urls.map(u => new Promise(resolve => {
+      const img = new Image();
+      const done = ok => { img.onload = img.onerror = null; resolve(ok); };
+      img.onload = () => done(img.naturalWidth > 0);
+      img.onerror = () => done(false);
+      setTimeout(() => done(false), timeout);
+      img.src = u;
+    }));
+    return Promise.all(tries).then(ok => urls[ok.indexOf(true)] || null);
+  }
+
   // page URL -> what the extension should fetch
   async function prepare(url) {
     if (url.startsWith('blob:')) {
@@ -297,6 +331,11 @@
     }
     if (url.startsWith('data:')) return { url, fallbacks: [], filename: guessFilename(url) };
     const up = upgrade(url);
+    if (up.probe) {
+      // several possible originals: use the first one that actually loads
+      const found = await firstLoadable([up.url, ...(up.fallbacks || [])]);
+      if (found) up.url = found;
+    }
     const fallbacks = [...(up.fallbacks || []), url].filter((u, i, a) => u !== up.url && a.indexOf(u) === i);
     return {
       url: up.url,
@@ -489,6 +528,11 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
     lastEl = hit.el;
     const m = mark(hit.el);
     try {
+      if (!format) {
+        // read it now rather than trusting the cached copy, which can trail a change made a moment ago
+        format = await chrome.storage.sync.get({ clickFormat: 'original' })
+          .then(s => s.clickFormat, () => settings.clickFormat) || 'original';
+      }
       const item = await prepare(hit.url);
       if (hit.video) format = 'original'; // videos can't be converted
       const res = await chrome.runtime.sendMessage({ type: 'save', item, format, saveAs, page: pageInfo() });
@@ -626,7 +670,7 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
     if (!hit) return;
     swallow(e);
     armedUntil = performance.now() + 1500;
-    save(hit, settings.clickFormat || 'original', kind === 'saveAs');
+    save(hit, null, kind === 'saveAs'); // null: the hotkey's format, read when saving
   }
 
   function onFollowUp(e) {
