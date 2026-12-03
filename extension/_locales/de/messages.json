@@ -1,0 +1,152 @@
+{
+  "extName": {
+    "message": "Yan-K Image SaveAs"
+  },
+  "extDescription": {
+    "message": "Alt + Klick speichert Bilder in Originalqualität. Eigene Kürzel, JPG/PNG/WebP/PDF-Umwandlung, alles als ZIP."
+  },
+  "fmtOriginal": {
+    "message": "Original"
+  },
+  "menuSaveOriginal": {
+    "message": "Original speichern"
+  },
+  "menuSaveAs": {
+    "message": "Als $FMT$ speichern",
+    "placeholders": {
+      "fmt": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuZip": {
+    "message": "Alle Bilder als ZIP speichern…"
+  },
+  "btnLeft": {
+    "message": "Linksklick"
+  },
+  "btnMiddle": {
+    "message": "Mittelklick"
+  },
+  "btnRight": {
+    "message": "Rechtsklick"
+  },
+  "uiCancel": {
+    "message": "Abbrechen"
+  },
+  "uiSaveN": {
+    "message": "$N$ speichern",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAll": {
+    "message": "Alle"
+  },
+  "uiSelectAll": {
+    "message": "Alle auswählen"
+  },
+  "uiFailed": {
+    "message": "$N$ fehlgeschlagen",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiUnavailable": {
+    "message": "Auf dieser Seite nicht verfügbar"
+  },
+  "uiNoImages": {
+    "message": "Keine Bilder auf dieser Seite"
+  },
+  "optRecord": {
+    "message": "Zusatztasten halten und hier klicken"
+  },
+  "optNeedModifier": {
+    "message": "Links- und Rechtsklick brauchen eine Zusatztaste"
+  },
+  "optFormat": {
+    "message": "Download-Format"
+  },
+  "optReset": {
+    "message": "Zurücksetzen"
+  },
+  "optQuickSave": {
+    "message": "Schnell speichern"
+  },
+  "optPickSave": {
+    "message": "Speicherort wählen"
+  },
+  "optInUse": {
+    "message": "Bereits vom anderen Kürzel belegt"
+  },
+  "optLocation": {
+    "message": "Speicherort"
+  },
+  "optBrowserDefault": {
+    "message": "Browser-Standard"
+  },
+  "optCustomFolder": {
+    "message": "Eigener Ordner"
+  },
+  "optDownloadsPrefix": {
+    "message": "Downloads /"
+  },
+  "keyWin": {
+    "message": "Win"
+  },
+  "optFileName": {
+    "message": "Dateiname"
+  },
+  "optOrigName": {
+    "message": "Name"
+  },
+  "optPrefix": {
+    "message": "Präfix"
+  },
+  "optSuffix": {
+    "message": "Suffix"
+  },
+  "tokDate": {
+    "message": "Datum"
+  },
+  "tokTime": {
+    "message": "Uhrzeit"
+  },
+  "tokYear": {
+    "message": "Jahr"
+  },
+  "tokYear2": {
+    "message": "Jahr (2-stellig)"
+  },
+  "tokMonth": {
+    "message": "Monat"
+  },
+  "tokDay": {
+    "message": "Tag"
+  },
+  "tokHour": {
+    "message": "Stunde"
+  },
+  "tokMinute": {
+    "message": "Minute"
+  },
+  "tokSecond": {
+    "message": "Sekunde"
+  },
+  "tokSite": {
+    "message": "Website"
+  },
+  "tokTitle": {
+    "message": "Seitentitel"
+  },
+  "optAuto": {
+    "message": "Automatisch"
+  },
+  "optLanguage": {
+    "message": "Sprache"
+  }
+}

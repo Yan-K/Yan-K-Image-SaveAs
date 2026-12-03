@@ -1,0 +1,152 @@
+{
+  "extName": {
+    "message": "Yan-K Image SaveAs"
+  },
+  "extDescription": {
+    "message": "Alt + click any image to save it at original quality. Custom hotkeys, JPG/PNG/WebP/PDF conversion, save all as ZIP."
+  },
+  "fmtOriginal": {
+    "message": "Original"
+  },
+  "menuSaveOriginal": {
+    "message": "Save original"
+  },
+  "menuSaveAs": {
+    "message": "Save as $FMT$",
+    "placeholders": {
+      "fmt": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuZip": {
+    "message": "Save all images as ZIP…"
+  },
+  "btnLeft": {
+    "message": "Left click"
+  },
+  "btnMiddle": {
+    "message": "Middle click"
+  },
+  "keyWin": {
+    "message": "Win"
+  },
+  "uiCancel": {
+    "message": "Cancel"
+  },
+  "uiSaveN": {
+    "message": "Save $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAll": {
+    "message": "All"
+  },
+  "uiSelectAll": {
+    "message": "Select all"
+  },
+  "uiFailed": {
+    "message": "$N$ failed",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiUnavailable": {
+    "message": "Not available on this page"
+  },
+  "uiNoImages": {
+    "message": "No images on this page"
+  },
+  "optRecord": {
+    "message": "Hold modifier keys and click here"
+  },
+  "optNeedModifier": {
+    "message": "Left and right click need a modifier key"
+  },
+  "optFormat": {
+    "message": "Download format"
+  },
+  "optReset": {
+    "message": "Reset"
+  },
+  "btnRight": {
+    "message": "Right click"
+  },
+  "optQuickSave": {
+    "message": "Quick save"
+  },
+  "optPickSave": {
+    "message": "Choose where to save"
+  },
+  "optInUse": {
+    "message": "Already used by the other hotkey"
+  },
+  "optLocation": {
+    "message": "Download location"
+  },
+  "optBrowserDefault": {
+    "message": "Browser default"
+  },
+  "optCustomFolder": {
+    "message": "Custom folder"
+  },
+  "optDownloadsPrefix": {
+    "message": "Downloads /"
+  },
+  "optFileName": {
+    "message": "File name"
+  },
+  "optOrigName": {
+    "message": "Name"
+  },
+  "optPrefix": {
+    "message": "Prefix"
+  },
+  "optSuffix": {
+    "message": "Suffix"
+  },
+  "tokDate": {
+    "message": "Date"
+  },
+  "tokTime": {
+    "message": "Time"
+  },
+  "tokYear": {
+    "message": "Year"
+  },
+  "tokYear2": {
+    "message": "Year (2 digits)"
+  },
+  "tokMonth": {
+    "message": "Month"
+  },
+  "tokDay": {
+    "message": "Day"
+  },
+  "tokHour": {
+    "message": "Hour"
+  },
+  "tokMinute": {
+    "message": "Minute"
+  },
+  "tokSecond": {
+    "message": "Second"
+  },
+  "tokSite": {
+    "message": "Website"
+  },
+  "tokTitle": {
+    "message": "Page title"
+  },
+  "optAuto": {
+    "message": "Auto"
+  },
+  "optLanguage": {
+    "message": "Language"
+  }
+}

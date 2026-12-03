@@ -1,0 +1,152 @@
+{
+  "extName": {
+    "message": "Yan-K Image SaveAs"
+  },
+  "extDescription": {
+    "message": "Alt + คลิกเพื่อบันทึกรูปด้วยคุณภาพต้นฉบับ ปุ่มลัดกำหนดเอง แปลง JPG/PNG/WebP/PDF บันทึกทั้งหมดเป็น ZIP"
+  },
+  "fmtOriginal": {
+    "message": "ต้นฉบับ"
+  },
+  "menuSaveOriginal": {
+    "message": "บันทึกต้นฉบับ"
+  },
+  "menuSaveAs": {
+    "message": "บันทึกเป็น $FMT$",
+    "placeholders": {
+      "fmt": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuZip": {
+    "message": "บันทึกรูปทั้งหมดเป็น ZIP…"
+  },
+  "btnLeft": {
+    "message": "คลิกซ้าย"
+  },
+  "btnMiddle": {
+    "message": "คลิกกลาง"
+  },
+  "btnRight": {
+    "message": "คลิกขวา"
+  },
+  "uiCancel": {
+    "message": "ยกเลิก"
+  },
+  "uiSaveN": {
+    "message": "บันทึก $N$ รูป",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAll": {
+    "message": "ทั้งหมด"
+  },
+  "uiSelectAll": {
+    "message": "เลือกทั้งหมด"
+  },
+  "uiFailed": {
+    "message": "ล้มเหลว $N$ รูป",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiUnavailable": {
+    "message": "ใช้ไม่ได้ในหน้านี้"
+  },
+  "uiNoImages": {
+    "message": "ไม่มีรูปในหน้านี้"
+  },
+  "optRecord": {
+    "message": "กดปุ่มตัวปรับค้างไว้แล้วคลิกที่นี่"
+  },
+  "optNeedModifier": {
+    "message": "คลิกซ้ายและขวาต้องใช้ปุ่มตัวปรับ"
+  },
+  "optFormat": {
+    "message": "รูปแบบการดาวน์โหลด"
+  },
+  "optReset": {
+    "message": "รีเซ็ต"
+  },
+  "optQuickSave": {
+    "message": "บันทึกด่วน"
+  },
+  "optPickSave": {
+    "message": "เลือกที่บันทึก"
+  },
+  "optInUse": {
+    "message": "ปุ่มลัดอีกชุดใช้อยู่แล้ว"
+  },
+  "optLocation": {
+    "message": "ตำแหน่งดาวน์โหลด"
+  },
+  "optBrowserDefault": {
+    "message": "ค่าเริ่มต้นของเบราว์เซอร์"
+  },
+  "optCustomFolder": {
+    "message": "โฟลเดอร์ที่กำหนดเอง"
+  },
+  "optDownloadsPrefix": {
+    "message": "ดาวน์โหลด /"
+  },
+  "keyWin": {
+    "message": "Win"
+  },
+  "optFileName": {
+    "message": "ชื่อไฟล์"
+  },
+  "optOrigName": {
+    "message": "ชื่อเดิม"
+  },
+  "optPrefix": {
+    "message": "คำนำหน้า"
+  },
+  "optSuffix": {
+    "message": "คำต่อท้าย"
+  },
+  "tokDate": {
+    "message": "วันที่"
+  },
+  "tokTime": {
+    "message": "เวลา"
+  },
+  "tokYear": {
+    "message": "ปี"
+  },
+  "tokYear2": {
+    "message": "ปี (2 หลัก)"
+  },
+  "tokMonth": {
+    "message": "เดือน"
+  },
+  "tokDay": {
+    "message": "วัน"
+  },
+  "tokHour": {
+    "message": "ชั่วโมง"
+  },
+  "tokMinute": {
+    "message": "นาที"
+  },
+  "tokSecond": {
+    "message": "วินาที"
+  },
+  "tokSite": {
+    "message": "เว็บไซต์"
+  },
+  "tokTitle": {
+    "message": "ชื่อหน้า"
+  },
+  "optAuto": {
+    "message": "อัตโนมัติ"
+  },
+  "optLanguage": {
+    "message": "ภาษา"
+  }
+}

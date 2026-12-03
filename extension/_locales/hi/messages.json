@@ -1,0 +1,152 @@
+{
+  "extName": {
+    "message": "Yan-K Image SaveAs"
+  },
+  "extDescription": {
+    "message": "Alt + क्लिक से इमेज मूल क्वालिटी में सेव करें। कस्टम हॉटकी, JPG/PNG/WebP/PDF में बदलें, सभी को ZIP में सेव करें।"
+  },
+  "fmtOriginal": {
+    "message": "मूल"
+  },
+  "menuSaveOriginal": {
+    "message": "मूल सेव करें"
+  },
+  "menuSaveAs": {
+    "message": "$FMT$ के रूप में सेव करें",
+    "placeholders": {
+      "fmt": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuZip": {
+    "message": "सभी इमेज ZIP में सेव करें…"
+  },
+  "btnLeft": {
+    "message": "बायाँ क्लिक"
+  },
+  "btnMiddle": {
+    "message": "बीच का क्लिक"
+  },
+  "btnRight": {
+    "message": "दायाँ क्लिक"
+  },
+  "uiCancel": {
+    "message": "रद्द करें"
+  },
+  "uiSaveN": {
+    "message": "$N$ सेव करें",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAll": {
+    "message": "सभी"
+  },
+  "uiSelectAll": {
+    "message": "सभी चुनें"
+  },
+  "uiFailed": {
+    "message": "$N$ विफल",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiUnavailable": {
+    "message": "इस पेज पर उपलब्ध नहीं"
+  },
+  "uiNoImages": {
+    "message": "इस पेज पर कोई इमेज नहीं"
+  },
+  "optRecord": {
+    "message": "मॉडिफ़ायर की दबाए रखें और यहाँ क्लिक करें"
+  },
+  "optNeedModifier": {
+    "message": "बाएँ और दाएँ क्लिक के लिए मॉडिफ़ायर की ज़रूरी है"
+  },
+  "optFormat": {
+    "message": "डाउनलोड फ़ॉर्मैट"
+  },
+  "optReset": {
+    "message": "रीसेट"
+  },
+  "optQuickSave": {
+    "message": "तुरंत सेव"
+  },
+  "optPickSave": {
+    "message": "सेव करने की जगह चुनें"
+  },
+  "optInUse": {
+    "message": "दूसरी हॉटकी में पहले से इस्तेमाल हो रही है"
+  },
+  "optLocation": {
+    "message": "डाउनलोड की जगह"
+  },
+  "optBrowserDefault": {
+    "message": "ब्राउज़र डिफ़ॉल्ट"
+  },
+  "optCustomFolder": {
+    "message": "कस्टम फ़ोल्डर"
+  },
+  "optDownloadsPrefix": {
+    "message": "डाउनलोड /"
+  },
+  "keyWin": {
+    "message": "Win"
+  },
+  "optFileName": {
+    "message": "फ़ाइल नाम"
+  },
+  "optOrigName": {
+    "message": "नाम"
+  },
+  "optPrefix": {
+    "message": "प्रीफ़िक्स"
+  },
+  "optSuffix": {
+    "message": "सफ़िक्स"
+  },
+  "tokDate": {
+    "message": "तारीख"
+  },
+  "tokTime": {
+    "message": "समय"
+  },
+  "tokYear": {
+    "message": "साल"
+  },
+  "tokYear2": {
+    "message": "साल (2 अंक)"
+  },
+  "tokMonth": {
+    "message": "महीना"
+  },
+  "tokDay": {
+    "message": "दिन"
+  },
+  "tokHour": {
+    "message": "घंटा"
+  },
+  "tokMinute": {
+    "message": "मिनट"
+  },
+  "tokSecond": {
+    "message": "सेकंड"
+  },
+  "tokSite": {
+    "message": "वेबसाइट"
+  },
+  "tokTitle": {
+    "message": "पेज का शीर्षक"
+  },
+  "optAuto": {
+    "message": "स्वचालित"
+  },
+  "optLanguage": {
+    "message": "भाषा"
+  }
+}

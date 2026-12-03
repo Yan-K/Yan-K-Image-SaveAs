@@ -1,0 +1,152 @@
+{
+  "extName": {
+    "message": "Yan-K Image SaveAs"
+  },
+  "extDescription": {
+    "message": "Alt + клик сохраняет изображение в исходном качестве. Свои сочетания, JPG/PNG/WebP/PDF, всё в ZIP."
+  },
+  "fmtOriginal": {
+    "message": "Оригинал"
+  },
+  "menuSaveOriginal": {
+    "message": "Сохранить оригинал"
+  },
+  "menuSaveAs": {
+    "message": "Сохранить как $FMT$",
+    "placeholders": {
+      "fmt": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuZip": {
+    "message": "Сохранить все изображения в ZIP…"
+  },
+  "btnLeft": {
+    "message": "Левый клик"
+  },
+  "btnMiddle": {
+    "message": "Средний клик"
+  },
+  "btnRight": {
+    "message": "Правый клик"
+  },
+  "uiCancel": {
+    "message": "Отмена"
+  },
+  "uiSaveN": {
+    "message": "Сохранить $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAll": {
+    "message": "Все"
+  },
+  "uiSelectAll": {
+    "message": "Выбрать все"
+  },
+  "uiFailed": {
+    "message": "Ошибок: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiUnavailable": {
+    "message": "Недоступно на этой странице"
+  },
+  "uiNoImages": {
+    "message": "На этой странице нет изображений"
+  },
+  "optRecord": {
+    "message": "Зажмите клавиши-модификаторы и нажмите здесь"
+  },
+  "optNeedModifier": {
+    "message": "Левому и правому клику нужна клавиша-модификатор"
+  },
+  "optFormat": {
+    "message": "Формат загрузки"
+  },
+  "optReset": {
+    "message": "Сбросить"
+  },
+  "optQuickSave": {
+    "message": "Быстрое сохранение"
+  },
+  "optPickSave": {
+    "message": "Выбрать место сохранения"
+  },
+  "optInUse": {
+    "message": "Уже используется другой комбинацией"
+  },
+  "optLocation": {
+    "message": "Место загрузки"
+  },
+  "optBrowserDefault": {
+    "message": "По умолчанию в браузере"
+  },
+  "optCustomFolder": {
+    "message": "Своя папка"
+  },
+  "optDownloadsPrefix": {
+    "message": "Загрузки /"
+  },
+  "keyWin": {
+    "message": "Win"
+  },
+  "optFileName": {
+    "message": "Имя файла"
+  },
+  "optOrigName": {
+    "message": "Имя"
+  },
+  "optPrefix": {
+    "message": "Префикс"
+  },
+  "optSuffix": {
+    "message": "Суффикс"
+  },
+  "tokDate": {
+    "message": "Дата"
+  },
+  "tokTime": {
+    "message": "Время"
+  },
+  "tokYear": {
+    "message": "Год"
+  },
+  "tokYear2": {
+    "message": "Год (2 цифры)"
+  },
+  "tokMonth": {
+    "message": "Месяц"
+  },
+  "tokDay": {
+    "message": "День"
+  },
+  "tokHour": {
+    "message": "Час"
+  },
+  "tokMinute": {
+    "message": "Минута"
+  },
+  "tokSecond": {
+    "message": "Секунда"
+  },
+  "tokSite": {
+    "message": "Сайт"
+  },
+  "tokTitle": {
+    "message": "Заголовок страницы"
+  },
+  "optAuto": {
+    "message": "Авто"
+  },
+  "optLanguage": {
+    "message": "Язык"
+  }
+}

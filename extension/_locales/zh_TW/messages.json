@@ -1,0 +1,152 @@
+{
+  "extName": {
+    "message": "Yan-K Image SaveAs"
+  },
+  "extDescription": {
+    "message": "按住 Alt 點擊任何圖片即可以原始畫質儲存。自訂快捷鍵、JPG/PNG/WebP/PDF 轉換、全部打包成 ZIP。"
+  },
+  "fmtOriginal": {
+    "message": "原始檔"
+  },
+  "menuSaveOriginal": {
+    "message": "儲存原始檔"
+  },
+  "menuSaveAs": {
+    "message": "另存為 $FMT$",
+    "placeholders": {
+      "fmt": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuZip": {
+    "message": "所有圖片打包成 ZIP…"
+  },
+  "btnLeft": {
+    "message": "左鍵"
+  },
+  "btnMiddle": {
+    "message": "中鍵"
+  },
+  "keyWin": {
+    "message": "Win"
+  },
+  "uiCancel": {
+    "message": "取消"
+  },
+  "uiSaveN": {
+    "message": "儲存 $N$ 張",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAll": {
+    "message": "全部"
+  },
+  "uiSelectAll": {
+    "message": "全選"
+  },
+  "uiFailed": {
+    "message": "$N$ 張失敗",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiUnavailable": {
+    "message": "此頁面無法使用"
+  },
+  "uiNoImages": {
+    "message": "這個頁面沒有圖片"
+  },
+  "optRecord": {
+    "message": "按住修飾鍵並點擊這裡"
+  },
+  "optNeedModifier": {
+    "message": "左鍵和右鍵需搭配修飾鍵"
+  },
+  "optFormat": {
+    "message": "下載格式"
+  },
+  "optReset": {
+    "message": "還原預設"
+  },
+  "btnRight": {
+    "message": "右鍵"
+  },
+  "optQuickSave": {
+    "message": "快捷下載"
+  },
+  "optPickSave": {
+    "message": "選擇位置下載"
+  },
+  "optInUse": {
+    "message": "已被另一個快捷鍵使用"
+  },
+  "optLocation": {
+    "message": "下載位置"
+  },
+  "optBrowserDefault": {
+    "message": "瀏覽器預設"
+  },
+  "optCustomFolder": {
+    "message": "自訂資料夾"
+  },
+  "optDownloadsPrefix": {
+    "message": "下載 /"
+  },
+  "optFileName": {
+    "message": "檔名"
+  },
+  "optOrigName": {
+    "message": "原檔名"
+  },
+  "optPrefix": {
+    "message": "前綴"
+  },
+  "optSuffix": {
+    "message": "後綴"
+  },
+  "tokDate": {
+    "message": "日期"
+  },
+  "tokTime": {
+    "message": "時間"
+  },
+  "tokYear": {
+    "message": "年"
+  },
+  "tokYear2": {
+    "message": "年（2 位）"
+  },
+  "tokMonth": {
+    "message": "月"
+  },
+  "tokDay": {
+    "message": "日"
+  },
+  "tokHour": {
+    "message": "時"
+  },
+  "tokMinute": {
+    "message": "分"
+  },
+  "tokSecond": {
+    "message": "秒"
+  },
+  "tokSite": {
+    "message": "網站"
+  },
+  "tokTitle": {
+    "message": "頁面標題"
+  },
+  "optAuto": {
+    "message": "自動"
+  },
+  "optLanguage": {
+    "message": "語言"
+  }
+}

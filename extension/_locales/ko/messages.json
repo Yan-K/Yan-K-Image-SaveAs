@@ -1,0 +1,152 @@
+{
+  "extName": {
+    "message": "Yan-K Image SaveAs"
+  },
+  "extDescription": {
+    "message": "Alt + 클릭으로 이미지를 원본 화질로 저장. 사용자 지정 단축키, JPG/PNG/WebP/PDF 변환, ZIP 일괄 저장."
+  },
+  "fmtOriginal": {
+    "message": "원본"
+  },
+  "menuSaveOriginal": {
+    "message": "원본 저장"
+  },
+  "menuSaveAs": {
+    "message": "$FMT$(으)로 저장",
+    "placeholders": {
+      "fmt": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuZip": {
+    "message": "모든 이미지를 ZIP으로 저장…"
+  },
+  "btnLeft": {
+    "message": "왼쪽 클릭"
+  },
+  "btnMiddle": {
+    "message": "가운데 클릭"
+  },
+  "btnRight": {
+    "message": "오른쪽 클릭"
+  },
+  "uiCancel": {
+    "message": "취소"
+  },
+  "uiSaveN": {
+    "message": "$N$개 저장",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAll": {
+    "message": "전체"
+  },
+  "uiSelectAll": {
+    "message": "모두 선택"
+  },
+  "uiFailed": {
+    "message": "$N$개 실패",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiUnavailable": {
+    "message": "이 페이지에서는 사용할 수 없습니다"
+  },
+  "uiNoImages": {
+    "message": "이 페이지에 이미지가 없습니다"
+  },
+  "optRecord": {
+    "message": "보조 키를 누른 채 여기를 클릭하세요"
+  },
+  "optNeedModifier": {
+    "message": "왼쪽·오른쪽 클릭에는 보조 키가 필요합니다"
+  },
+  "optFormat": {
+    "message": "저장 형식"
+  },
+  "optReset": {
+    "message": "초기화"
+  },
+  "optQuickSave": {
+    "message": "빠른 저장"
+  },
+  "optPickSave": {
+    "message": "저장 위치 선택"
+  },
+  "optInUse": {
+    "message": "다른 단축키에서 이미 사용 중입니다"
+  },
+  "optLocation": {
+    "message": "저장 위치"
+  },
+  "optBrowserDefault": {
+    "message": "브라우저 기본값"
+  },
+  "optCustomFolder": {
+    "message": "사용자 지정 폴더"
+  },
+  "optDownloadsPrefix": {
+    "message": "다운로드 /"
+  },
+  "keyWin": {
+    "message": "Win"
+  },
+  "optFileName": {
+    "message": "파일 이름"
+  },
+  "optOrigName": {
+    "message": "원래 이름"
+  },
+  "optPrefix": {
+    "message": "접두사"
+  },
+  "optSuffix": {
+    "message": "접미사"
+  },
+  "tokDate": {
+    "message": "날짜"
+  },
+  "tokTime": {
+    "message": "시간"
+  },
+  "tokYear": {
+    "message": "연도"
+  },
+  "tokYear2": {
+    "message": "연도(2자리)"
+  },
+  "tokMonth": {
+    "message": "월"
+  },
+  "tokDay": {
+    "message": "일"
+  },
+  "tokHour": {
+    "message": "시"
+  },
+  "tokMinute": {
+    "message": "분"
+  },
+  "tokSecond": {
+    "message": "초"
+  },
+  "tokSite": {
+    "message": "사이트"
+  },
+  "tokTitle": {
+    "message": "페이지 제목"
+  },
+  "optAuto": {
+    "message": "자동"
+  },
+  "optLanguage": {
+    "message": "언어"
+  }
+}

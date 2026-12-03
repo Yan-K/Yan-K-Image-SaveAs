@@ -1,0 +1,152 @@
+{
+  "extName": {
+    "message": "Yan-K Image SaveAs"
+  },
+  "extDescription": {
+    "message": "Alt + klik untuk menyimpan gambar dalam kualitas asli. Pintasan khusus, konversi JPG/PNG/WebP/PDF, semua ke ZIP."
+  },
+  "fmtOriginal": {
+    "message": "Asli"
+  },
+  "menuSaveOriginal": {
+    "message": "Simpan asli"
+  },
+  "menuSaveAs": {
+    "message": "Simpan sebagai $FMT$",
+    "placeholders": {
+      "fmt": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuZip": {
+    "message": "Simpan semua gambar sebagai ZIP…"
+  },
+  "btnLeft": {
+    "message": "Klik kiri"
+  },
+  "btnMiddle": {
+    "message": "Klik tengah"
+  },
+  "btnRight": {
+    "message": "Klik kanan"
+  },
+  "uiCancel": {
+    "message": "Batal"
+  },
+  "uiSaveN": {
+    "message": "Simpan $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAll": {
+    "message": "Semua"
+  },
+  "uiSelectAll": {
+    "message": "Pilih semua"
+  },
+  "uiFailed": {
+    "message": "$N$ gagal",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiUnavailable": {
+    "message": "Tidak tersedia di halaman ini"
+  },
+  "uiNoImages": {
+    "message": "Tidak ada gambar di halaman ini"
+  },
+  "optRecord": {
+    "message": "Tahan tombol pengubah lalu klik di sini"
+  },
+  "optNeedModifier": {
+    "message": "Klik kiri dan kanan perlu tombol pengubah"
+  },
+  "optFormat": {
+    "message": "Format unduhan"
+  },
+  "optReset": {
+    "message": "Atur ulang"
+  },
+  "optQuickSave": {
+    "message": "Simpan cepat"
+  },
+  "optPickSave": {
+    "message": "Pilih lokasi simpan"
+  },
+  "optInUse": {
+    "message": "Sudah dipakai pintasan lain"
+  },
+  "optLocation": {
+    "message": "Lokasi unduhan"
+  },
+  "optBrowserDefault": {
+    "message": "Bawaan browser"
+  },
+  "optCustomFolder": {
+    "message": "Folder khusus"
+  },
+  "optDownloadsPrefix": {
+    "message": "Unduhan /"
+  },
+  "keyWin": {
+    "message": "Win"
+  },
+  "optFileName": {
+    "message": "Nama file"
+  },
+  "optOrigName": {
+    "message": "Nama"
+  },
+  "optPrefix": {
+    "message": "Awalan"
+  },
+  "optSuffix": {
+    "message": "Akhiran"
+  },
+  "tokDate": {
+    "message": "Tanggal"
+  },
+  "tokTime": {
+    "message": "Waktu"
+  },
+  "tokYear": {
+    "message": "Tahun"
+  },
+  "tokYear2": {
+    "message": "Tahun (2 digit)"
+  },
+  "tokMonth": {
+    "message": "Bulan"
+  },
+  "tokDay": {
+    "message": "Hari"
+  },
+  "tokHour": {
+    "message": "Jam"
+  },
+  "tokMinute": {
+    "message": "Menit"
+  },
+  "tokSecond": {
+    "message": "Detik"
+  },
+  "tokSite": {
+    "message": "Situs"
+  },
+  "tokTitle": {
+    "message": "Judul halaman"
+  },
+  "optAuto": {
+    "message": "Otomatis"
+  },
+  "optLanguage": {
+    "message": "Bahasa"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "extName": {
+    "message": "Yan-K Image SaveAs"
+  },
+  "extDescription": {
+    "message": "Alt + klik zapisuje obraz w oryginalnej jakości. Własne skróty, konwersja JPG/PNG/WebP/PDF, wszystko w ZIP."
+  },
+  "fmtOriginal": {
+    "message": "Oryginał"
+  },
+  "menuSaveOriginal": {
+    "message": "Zapisz oryginał"
+  },
+  "menuSaveAs": {
+    "message": "Zapisz jako $FMT$",
+    "placeholders": {
+      "fmt": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuZip": {
+    "message": "Zapisz wszystkie obrazy jako ZIP…"
+  },
+  "btnLeft": {
+    "message": "Lewy klik"
+  },
+  "btnMiddle": {
+    "message": "Środkowy klik"
+  },
+  "btnRight": {
+    "message": "Prawy klik"
+  },
+  "uiCancel": {
+    "message": "Anuluj"
+  },
+  "uiSaveN": {
+    "message": "Zapisz $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAll": {
+    "message": "Wszystkie"
+  },
+  "uiSelectAll": {
+    "message": "Zaznacz wszystko"
+  },
+  "uiFailed": {
+    "message": "Nieudane: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiUnavailable": {
+    "message": "Niedostępne na tej stronie"
+  },
+  "uiNoImages": {
+    "message": "Brak obrazów na tej stronie"
+  },
+  "optRecord": {
+    "message": "Przytrzymaj klawisze modyfikujące i kliknij tutaj"
+  },
+  "optNeedModifier": {
+    "message": "Lewy i prawy klik wymagają klawisza modyfikującego"
+  },
+  "optFormat": {
+    "message": "Format pobierania"
+  },
+  "optReset": {
+    "message": "Resetuj"
+  },
+  "optQuickSave": {
+    "message": "Szybkie zapisywanie"
+  },
+  "optPickSave": {
+    "message": "Wybierz miejsce zapisu"
+  },
+  "optInUse": {
+    "message": "Już używany przez drugi skrót"
+  },
+  "optLocation": {
+    "message": "Miejsce pobierania"
+  },
+  "optBrowserDefault": {
+    "message": "Domyślne przeglądarki"
+  },
+  "optCustomFolder": {
+    "message": "Własny folder"
+  },
+  "optDownloadsPrefix": {
+    "message": "Pobrane /"
+  },
+  "keyWin": {
+    "message": "Win"
+  },
+  "optFileName": {
+    "message": "Nazwa pliku"
+  },
+  "optOrigName": {
+    "message": "Nazwa"
+  },
+  "optPrefix": {
+    "message": "Przedrostek"
+  },
+  "optSuffix": {
+    "message": "Przyrostek"
+  },
+  "tokDate": {
+    "message": "Data"
+  },
+  "tokTime": {
+    "message": "Godzina"
+  },
+  "tokYear": {
+    "message": "Rok"
+  },
+  "tokYear2": {
+    "message": "Rok (2 cyfry)"
+  },
+  "tokMonth": {
+    "message": "Miesiąc"
+  },
+  "tokDay": {
+    "message": "Dzień"
+  },
+  "tokHour": {
+    "message": "Godzina (hh)"
+  },
+  "tokMinute": {
+    "message": "Minuta"
+  },
+  "tokSecond": {
+    "message": "Sekunda"
+  },
+  "tokSite": {
+    "message": "Witryna"
+  },
+  "tokTitle": {
+    "message": "Tytuł strony"
+  },
+  "optAuto": {
+    "message": "Automatycznie"
+  },
+  "optLanguage": {
+    "message": "Język"
+  }
+}

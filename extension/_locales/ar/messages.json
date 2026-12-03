@@ -1,0 +1,152 @@
+{
+  "extName": {
+    "message": "Yan-K Image SaveAs"
+  },
+  "extDescription": {
+    "message": "اضغط Alt مع النقر لحفظ أي صورة بجودتها الأصلية. اختصارات مخصصة، تحويل JPG/PNG/WebP/PDF، وحفظ الكل في ZIP."
+  },
+  "fmtOriginal": {
+    "message": "الأصلي"
+  },
+  "menuSaveOriginal": {
+    "message": "حفظ الأصل"
+  },
+  "menuSaveAs": {
+    "message": "حفظ بتنسيق $FMT$",
+    "placeholders": {
+      "fmt": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuZip": {
+    "message": "حفظ كل الصور كملف ZIP…"
+  },
+  "btnLeft": {
+    "message": "نقرة يسرى"
+  },
+  "btnMiddle": {
+    "message": "نقرة وسطى"
+  },
+  "btnRight": {
+    "message": "نقرة يمنى"
+  },
+  "uiCancel": {
+    "message": "إلغاء"
+  },
+  "uiSaveN": {
+    "message": "حفظ $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAll": {
+    "message": "الكل"
+  },
+  "uiSelectAll": {
+    "message": "تحديد الكل"
+  },
+  "uiFailed": {
+    "message": "فشل $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiUnavailable": {
+    "message": "غير متاح في هذه الصفحة"
+  },
+  "uiNoImages": {
+    "message": "لا توجد صور في هذه الصفحة"
+  },
+  "optRecord": {
+    "message": "اضغط مع الاستمرار على مفاتيح التعديل وانقر هنا"
+  },
+  "optNeedModifier": {
+    "message": "النقرتان اليسرى واليمنى تحتاجان إلى مفتاح تعديل"
+  },
+  "optFormat": {
+    "message": "تنسيق التنزيل"
+  },
+  "optReset": {
+    "message": "إعادة تعيين"
+  },
+  "optQuickSave": {
+    "message": "حفظ سريع"
+  },
+  "optPickSave": {
+    "message": "اختيار مكان الحفظ"
+  },
+  "optInUse": {
+    "message": "مستخدم بالفعل في الاختصار الآخر"
+  },
+  "optLocation": {
+    "message": "مكان التنزيل"
+  },
+  "optBrowserDefault": {
+    "message": "افتراضي المتصفح"
+  },
+  "optCustomFolder": {
+    "message": "مجلد مخصص"
+  },
+  "optDownloadsPrefix": {
+    "message": "التنزيلات /"
+  },
+  "keyWin": {
+    "message": "Win"
+  },
+  "optFileName": {
+    "message": "اسم الملف"
+  },
+  "optOrigName": {
+    "message": "الاسم"
+  },
+  "optPrefix": {
+    "message": "بادئة"
+  },
+  "optSuffix": {
+    "message": "لاحقة"
+  },
+  "tokDate": {
+    "message": "التاريخ"
+  },
+  "tokTime": {
+    "message": "الوقت"
+  },
+  "tokYear": {
+    "message": "السنة"
+  },
+  "tokYear2": {
+    "message": "السنة (رقمان)"
+  },
+  "tokMonth": {
+    "message": "الشهر"
+  },
+  "tokDay": {
+    "message": "اليوم"
+  },
+  "tokHour": {
+    "message": "الساعة"
+  },
+  "tokMinute": {
+    "message": "الدقيقة"
+  },
+  "tokSecond": {
+    "message": "الثانية"
+  },
+  "tokSite": {
+    "message": "الموقع"
+  },
+  "tokTitle": {
+    "message": "عنوان الصفحة"
+  },
+  "optAuto": {
+    "message": "تلقائي"
+  },
+  "optLanguage": {
+    "message": "اللغة"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "extName": {
+    "message": "Yan-K Image SaveAs"
+  },
+  "extDescription": {
+    "message": "Alt + tıkla, görseli orijinal kalitede kaydet. Özel kısayollar, JPG/PNG/WebP/PDF dönüştürme, tümü ZIP olarak."
+  },
+  "fmtOriginal": {
+    "message": "Orijinal"
+  },
+  "menuSaveOriginal": {
+    "message": "Orijinali kaydet"
+  },
+  "menuSaveAs": {
+    "message": "$FMT$ olarak kaydet",
+    "placeholders": {
+      "fmt": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuZip": {
+    "message": "Tüm görselleri ZIP olarak kaydet…"
+  },
+  "btnLeft": {
+    "message": "Sol tık"
+  },
+  "btnMiddle": {
+    "message": "Orta tık"
+  },
+  "btnRight": {
+    "message": "Sağ tık"
+  },
+  "uiCancel": {
+    "message": "İptal"
+  },
+  "uiSaveN": {
+    "message": "$N$ görseli kaydet",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAll": {
+    "message": "Tümü"
+  },
+  "uiSelectAll": {
+    "message": "Tümünü seç"
+  },
+  "uiFailed": {
+    "message": "$N$ başarısız",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiUnavailable": {
+    "message": "Bu sayfada kullanılamaz"
+  },
+  "uiNoImages": {
+    "message": "Bu sayfada görsel yok"
+  },
+  "optRecord": {
+    "message": "Değiştirici tuşları basılı tutup buraya tıklayın"
+  },
+  "optNeedModifier": {
+    "message": "Sol ve sağ tık için değiştirici tuş gerekir"
+  },
+  "optFormat": {
+    "message": "İndirme biçimi"
+  },
+  "optReset": {
+    "message": "Sıfırla"
+  },
+  "optQuickSave": {
+    "message": "Hızlı kaydet"
+  },
+  "optPickSave": {
+    "message": "Kaydedilecek yeri seç"
+  },
+  "optInUse": {
+    "message": "Diğer kısayol tarafından kullanılıyor"
+  },
+  "optLocation": {
+    "message": "İndirme konumu"
+  },
+  "optBrowserDefault": {
+    "message": "Tarayıcı varsayılanı"
+  },
+  "optCustomFolder": {
+    "message": "Özel klasör"
+  },
+  "optDownloadsPrefix": {
+    "message": "İndirilenler /"
+  },
+  "keyWin": {
+    "message": "Win"
+  },
+  "optFileName": {
+    "message": "Dosya adı"
+  },
+  "optOrigName": {
+    "message": "Ad"
+  },
+  "optPrefix": {
+    "message": "Önek"
+  },
+  "optSuffix": {
+    "message": "Sonek"
+  },
+  "tokDate": {
+    "message": "Tarih"
+  },
+  "tokTime": {
+    "message": "Saat"
+  },
+  "tokYear": {
+    "message": "Yıl"
+  },
+  "tokYear2": {
+    "message": "Yıl (2 hane)"
+  },
+  "tokMonth": {
+    "message": "Ay"
+  },
+  "tokDay": {
+    "message": "Gün"
+  },
+  "tokHour": {
+    "message": "Saat (hh)"
+  },
+  "tokMinute": {
+    "message": "Dakika"
+  },
+  "tokSecond": {
+    "message": "Saniye"
+  },
+  "tokSite": {
+    "message": "Site"
+  },
+  "tokTitle": {
+    "message": "Sayfa başlığı"
+  },
+  "optAuto": {
+    "message": "Otomatik"
+  },
+  "optLanguage": {
+    "message": "Dil"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "extName": {
+    "message": "Yan-K Image SaveAs"
+  },
+  "extDescription": {
+    "message": "Alt + клік зберігає зображення в оригінальній якості. Власні клавіші, JPG/PNG/WebP/PDF, усе в ZIP."
+  },
+  "fmtOriginal": {
+    "message": "Оригінал"
+  },
+  "menuSaveOriginal": {
+    "message": "Зберегти оригінал"
+  },
+  "menuSaveAs": {
+    "message": "Зберегти як $FMT$",
+    "placeholders": {
+      "fmt": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuZip": {
+    "message": "Зберегти всі зображення в ZIP…"
+  },
+  "btnLeft": {
+    "message": "Лівий клік"
+  },
+  "btnMiddle": {
+    "message": "Середній клік"
+  },
+  "btnRight": {
+    "message": "Правий клік"
+  },
+  "uiCancel": {
+    "message": "Скасувати"
+  },
+  "uiSaveN": {
+    "message": "Зберегти $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAll": {
+    "message": "Усі"
+  },
+  "uiSelectAll": {
+    "message": "Вибрати всі"
+  },
+  "uiFailed": {
+    "message": "Помилок: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiUnavailable": {
+    "message": "Недоступно на цій сторінці"
+  },
+  "uiNoImages": {
+    "message": "На цій сторінці немає зображень"
+  },
+  "optRecord": {
+    "message": "Утримуйте клавіші-модифікатори й натисніть тут"
+  },
+  "optNeedModifier": {
+    "message": "Лівому й правому кліку потрібна клавіша-модифікатор"
+  },
+  "optFormat": {
+    "message": "Формат завантаження"
+  },
+  "optReset": {
+    "message": "Скинути"
+  },
+  "optQuickSave": {
+    "message": "Швидке збереження"
+  },
+  "optPickSave": {
+    "message": "Вибрати місце збереження"
+  },
+  "optInUse": {
+    "message": "Уже використовується іншою комбінацією"
+  },
+  "optLocation": {
+    "message": "Місце завантаження"
+  },
+  "optBrowserDefault": {
+    "message": "Типово в браузері"
+  },
+  "optCustomFolder": {
+    "message": "Власна папка"
+  },
+  "optDownloadsPrefix": {
+    "message": "Завантаження /"
+  },
+  "keyWin": {
+    "message": "Win"
+  },
+  "optFileName": {
+    "message": "Назва файлу"
+  },
+  "optOrigName": {
+    "message": "Назва"
+  },
+  "optPrefix": {
+    "message": "Префікс"
+  },
+  "optSuffix": {
+    "message": "Суфікс"
+  },
+  "tokDate": {
+    "message": "Дата"
+  },
+  "tokTime": {
+    "message": "Час"
+  },
+  "tokYear": {
+    "message": "Рік"
+  },
+  "tokYear2": {
+    "message": "Рік (2 цифри)"
+  },
+  "tokMonth": {
+    "message": "Місяць"
+  },
+  "tokDay": {
+    "message": "День"
+  },
+  "tokHour": {
+    "message": "Година"
+  },
+  "tokMinute": {
+    "message": "Хвилина"
+  },
+  "tokSecond": {
+    "message": "Секунда"
+  },
+  "tokSite": {
+    "message": "Сайт"
+  },
+  "tokTitle": {
+    "message": "Заголовок сторінки"
+  },
+  "optAuto": {
+    "message": "Авто"
+  },
+  "optLanguage": {
+    "message": "Мова"
+  }
+}

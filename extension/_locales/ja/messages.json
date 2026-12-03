@@ -1,0 +1,152 @@
+{
+  "extName": {
+    "message": "Yan-K Image SaveAs"
+  },
+  "extDescription": {
+    "message": "Alt + クリックで画像を元の画質のまま保存。カスタムショートカット、JPG/PNG/WebP/PDF 変換、ZIP で一括保存。"
+  },
+  "fmtOriginal": {
+    "message": "オリジナル"
+  },
+  "menuSaveOriginal": {
+    "message": "オリジナルを保存"
+  },
+  "menuSaveAs": {
+    "message": "$FMT$ で保存",
+    "placeholders": {
+      "fmt": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuZip": {
+    "message": "すべての画像を ZIP で保存…"
+  },
+  "btnLeft": {
+    "message": "左クリック"
+  },
+  "btnMiddle": {
+    "message": "中クリック"
+  },
+  "btnRight": {
+    "message": "右クリック"
+  },
+  "uiCancel": {
+    "message": "キャンセル"
+  },
+  "uiSaveN": {
+    "message": "$N$ 枚を保存",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAll": {
+    "message": "すべて"
+  },
+  "uiSelectAll": {
+    "message": "すべて選択"
+  },
+  "uiFailed": {
+    "message": "$N$ 枚失敗",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiUnavailable": {
+    "message": "このページでは使用できません"
+  },
+  "uiNoImages": {
+    "message": "このページに画像はありません"
+  },
+  "optRecord": {
+    "message": "修飾キーを押しながらここをクリック"
+  },
+  "optNeedModifier": {
+    "message": "左・右クリックには修飾キーが必要です"
+  },
+  "optFormat": {
+    "message": "保存形式"
+  },
+  "optReset": {
+    "message": "リセット"
+  },
+  "optQuickSave": {
+    "message": "クイック保存"
+  },
+  "optPickSave": {
+    "message": "保存先を選んで保存"
+  },
+  "optInUse": {
+    "message": "もう一方のショートカットで使用中"
+  },
+  "optLocation": {
+    "message": "保存先"
+  },
+  "optBrowserDefault": {
+    "message": "ブラウザーの既定"
+  },
+  "optCustomFolder": {
+    "message": "カスタムフォルダー"
+  },
+  "optDownloadsPrefix": {
+    "message": "ダウンロード /"
+  },
+  "keyWin": {
+    "message": "Win"
+  },
+  "optFileName": {
+    "message": "ファイル名"
+  },
+  "optOrigName": {
+    "message": "元の名前"
+  },
+  "optPrefix": {
+    "message": "接頭辞"
+  },
+  "optSuffix": {
+    "message": "接尾辞"
+  },
+  "tokDate": {
+    "message": "日付"
+  },
+  "tokTime": {
+    "message": "時刻"
+  },
+  "tokYear": {
+    "message": "年"
+  },
+  "tokYear2": {
+    "message": "年（2 桁）"
+  },
+  "tokMonth": {
+    "message": "月"
+  },
+  "tokDay": {
+    "message": "日"
+  },
+  "tokHour": {
+    "message": "時"
+  },
+  "tokMinute": {
+    "message": "分"
+  },
+  "tokSecond": {
+    "message": "秒"
+  },
+  "tokSite": {
+    "message": "サイト"
+  },
+  "tokTitle": {
+    "message": "ページタイトル"
+  },
+  "optAuto": {
+    "message": "自動"
+  },
+  "optLanguage": {
+    "message": "言語"
+  }
+}

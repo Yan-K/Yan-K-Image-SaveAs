@@ -1,0 +1,152 @@
+{
+  "extName": {
+    "message": "Yan-K Image SaveAs"
+  },
+  "extDescription": {
+    "message": "Alt + clique para salvar imagens na qualidade original. Atalhos próprios, JPG/PNG/WebP/PDF e tudo em ZIP."
+  },
+  "fmtOriginal": {
+    "message": "Original"
+  },
+  "menuSaveOriginal": {
+    "message": "Salvar original"
+  },
+  "menuSaveAs": {
+    "message": "Salvar como $FMT$",
+    "placeholders": {
+      "fmt": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuZip": {
+    "message": "Salvar todas as imagens em ZIP…"
+  },
+  "btnLeft": {
+    "message": "Clique esquerdo"
+  },
+  "btnMiddle": {
+    "message": "Clique do meio"
+  },
+  "btnRight": {
+    "message": "Clique direito"
+  },
+  "uiCancel": {
+    "message": "Cancelar"
+  },
+  "uiSaveN": {
+    "message": "Salvar $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAll": {
+    "message": "Todas"
+  },
+  "uiSelectAll": {
+    "message": "Selecionar tudo"
+  },
+  "uiFailed": {
+    "message": "$N$ falharam",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiUnavailable": {
+    "message": "Indisponível nesta página"
+  },
+  "uiNoImages": {
+    "message": "Nenhuma imagem nesta página"
+  },
+  "optRecord": {
+    "message": "Segure as teclas modificadoras e clique aqui"
+  },
+  "optNeedModifier": {
+    "message": "Cliques esquerdo e direito precisam de uma tecla modificadora"
+  },
+  "optFormat": {
+    "message": "Formato de download"
+  },
+  "optReset": {
+    "message": "Redefinir"
+  },
+  "optQuickSave": {
+    "message": "Salvamento rápido"
+  },
+  "optPickSave": {
+    "message": "Escolher onde salvar"
+  },
+  "optInUse": {
+    "message": "Já usado pelo outro atalho"
+  },
+  "optLocation": {
+    "message": "Local de download"
+  },
+  "optBrowserDefault": {
+    "message": "Padrão do navegador"
+  },
+  "optCustomFolder": {
+    "message": "Pasta personalizada"
+  },
+  "optDownloadsPrefix": {
+    "message": "Downloads /"
+  },
+  "keyWin": {
+    "message": "Win"
+  },
+  "optFileName": {
+    "message": "Nome do arquivo"
+  },
+  "optOrigName": {
+    "message": "Nome"
+  },
+  "optPrefix": {
+    "message": "Prefixo"
+  },
+  "optSuffix": {
+    "message": "Sufixo"
+  },
+  "tokDate": {
+    "message": "Data"
+  },
+  "tokTime": {
+    "message": "Hora"
+  },
+  "tokYear": {
+    "message": "Ano"
+  },
+  "tokYear2": {
+    "message": "Ano (2 dígitos)"
+  },
+  "tokMonth": {
+    "message": "Mês"
+  },
+  "tokDay": {
+    "message": "Dia"
+  },
+  "tokHour": {
+    "message": "Hora (hh)"
+  },
+  "tokMinute": {
+    "message": "Minuto"
+  },
+  "tokSecond": {
+    "message": "Segundo"
+  },
+  "tokSite": {
+    "message": "Site"
+  },
+  "tokTitle": {
+    "message": "Título da página"
+  },
+  "optAuto": {
+    "message": "Automático"
+  },
+  "optLanguage": {
+    "message": "Idioma"
+  }
+}

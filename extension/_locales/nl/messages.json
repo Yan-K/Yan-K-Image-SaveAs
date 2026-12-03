@@ -1,0 +1,152 @@
+{
+  "extName": {
+    "message": "Yan-K Image SaveAs"
+  },
+  "extDescription": {
+    "message": "Alt + klik slaat afbeeldingen op in originele kwaliteit. Eigen sneltoetsen, JPG/PNG/WebP/PDF, alles als ZIP."
+  },
+  "fmtOriginal": {
+    "message": "Origineel"
+  },
+  "menuSaveOriginal": {
+    "message": "Origineel opslaan"
+  },
+  "menuSaveAs": {
+    "message": "Opslaan als $FMT$",
+    "placeholders": {
+      "fmt": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuZip": {
+    "message": "Alle afbeeldingen opslaan als ZIP…"
+  },
+  "btnLeft": {
+    "message": "Linkerklik"
+  },
+  "btnMiddle": {
+    "message": "Middelklik"
+  },
+  "btnRight": {
+    "message": "Rechterklik"
+  },
+  "uiCancel": {
+    "message": "Annuleren"
+  },
+  "uiSaveN": {
+    "message": "$N$ opslaan",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAll": {
+    "message": "Alle"
+  },
+  "uiSelectAll": {
+    "message": "Alles selecteren"
+  },
+  "uiFailed": {
+    "message": "$N$ mislukt",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiUnavailable": {
+    "message": "Niet beschikbaar op deze pagina"
+  },
+  "uiNoImages": {
+    "message": "Geen afbeeldingen op deze pagina"
+  },
+  "optRecord": {
+    "message": "Houd wijzigingstoetsen ingedrukt en klik hier"
+  },
+  "optNeedModifier": {
+    "message": "Linker- en rechterklik hebben een wijzigingstoets nodig"
+  },
+  "optFormat": {
+    "message": "Downloadformaat"
+  },
+  "optReset": {
+    "message": "Herstellen"
+  },
+  "optQuickSave": {
+    "message": "Snel opslaan"
+  },
+  "optPickSave": {
+    "message": "Kiezen waar op te slaan"
+  },
+  "optInUse": {
+    "message": "Al in gebruik door de andere sneltoets"
+  },
+  "optLocation": {
+    "message": "Downloadlocatie"
+  },
+  "optBrowserDefault": {
+    "message": "Standaard van browser"
+  },
+  "optCustomFolder": {
+    "message": "Eigen map"
+  },
+  "optDownloadsPrefix": {
+    "message": "Downloads /"
+  },
+  "keyWin": {
+    "message": "Win"
+  },
+  "optFileName": {
+    "message": "Bestandsnaam"
+  },
+  "optOrigName": {
+    "message": "Naam"
+  },
+  "optPrefix": {
+    "message": "Voorvoegsel"
+  },
+  "optSuffix": {
+    "message": "Achtervoegsel"
+  },
+  "tokDate": {
+    "message": "Datum"
+  },
+  "tokTime": {
+    "message": "Tijd"
+  },
+  "tokYear": {
+    "message": "Jaar"
+  },
+  "tokYear2": {
+    "message": "Jaar (2 cijfers)"
+  },
+  "tokMonth": {
+    "message": "Maand"
+  },
+  "tokDay": {
+    "message": "Dag"
+  },
+  "tokHour": {
+    "message": "Uur"
+  },
+  "tokMinute": {
+    "message": "Minuut"
+  },
+  "tokSecond": {
+    "message": "Seconde"
+  },
+  "tokSite": {
+    "message": "Website"
+  },
+  "tokTitle": {
+    "message": "Paginatitel"
+  },
+  "optAuto": {
+    "message": "Automatisch"
+  },
+  "optLanguage": {
+    "message": "Taal"
+  }
+}

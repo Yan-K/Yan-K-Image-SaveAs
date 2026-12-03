@@ -1,0 +1,152 @@
+{
+  "extName": {
+    "message": "Yan-K Image SaveAs"
+  },
+  "extDescription": {
+    "message": "Alt + clic pour enregistrer une image en qualité d’origine. Raccourcis, conversion JPG/PNG/WebP/PDF, tout en ZIP."
+  },
+  "fmtOriginal": {
+    "message": "Original"
+  },
+  "menuSaveOriginal": {
+    "message": "Enregistrer l’original"
+  },
+  "menuSaveAs": {
+    "message": "Enregistrer en $FMT$",
+    "placeholders": {
+      "fmt": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuZip": {
+    "message": "Enregistrer toutes les images en ZIP…"
+  },
+  "btnLeft": {
+    "message": "Clic gauche"
+  },
+  "btnMiddle": {
+    "message": "Clic milieu"
+  },
+  "btnRight": {
+    "message": "Clic droit"
+  },
+  "uiCancel": {
+    "message": "Annuler"
+  },
+  "uiSaveN": {
+    "message": "Enregistrer $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAll": {
+    "message": "Toutes"
+  },
+  "uiSelectAll": {
+    "message": "Tout sélectionner"
+  },
+  "uiFailed": {
+    "message": "$N$ échec(s)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiUnavailable": {
+    "message": "Indisponible sur cette page"
+  },
+  "uiNoImages": {
+    "message": "Aucune image sur cette page"
+  },
+  "optRecord": {
+    "message": "Maintenez les touches de modification et cliquez ici"
+  },
+  "optNeedModifier": {
+    "message": "Les clics gauche et droit nécessitent une touche de modification"
+  },
+  "optFormat": {
+    "message": "Format de téléchargement"
+  },
+  "optReset": {
+    "message": "Réinitialiser"
+  },
+  "optQuickSave": {
+    "message": "Enregistrement rapide"
+  },
+  "optPickSave": {
+    "message": "Choisir l’emplacement"
+  },
+  "optInUse": {
+    "message": "Déjà utilisé par l’autre raccourci"
+  },
+  "optLocation": {
+    "message": "Emplacement de téléchargement"
+  },
+  "optBrowserDefault": {
+    "message": "Par défaut du navigateur"
+  },
+  "optCustomFolder": {
+    "message": "Dossier personnalisé"
+  },
+  "optDownloadsPrefix": {
+    "message": "Téléchargements /"
+  },
+  "keyWin": {
+    "message": "Win"
+  },
+  "optFileName": {
+    "message": "Nom de fichier"
+  },
+  "optOrigName": {
+    "message": "Nom"
+  },
+  "optPrefix": {
+    "message": "Préfixe"
+  },
+  "optSuffix": {
+    "message": "Suffixe"
+  },
+  "tokDate": {
+    "message": "Date"
+  },
+  "tokTime": {
+    "message": "Heure"
+  },
+  "tokYear": {
+    "message": "Année"
+  },
+  "tokYear2": {
+    "message": "Année (2 chiffres)"
+  },
+  "tokMonth": {
+    "message": "Mois"
+  },
+  "tokDay": {
+    "message": "Jour"
+  },
+  "tokHour": {
+    "message": "Heure (hh)"
+  },
+  "tokMinute": {
+    "message": "Minute"
+  },
+  "tokSecond": {
+    "message": "Seconde"
+  },
+  "tokSite": {
+    "message": "Site web"
+  },
+  "tokTitle": {
+    "message": "Titre de la page"
+  },
+  "optAuto": {
+    "message": "Automatique"
+  },
+  "optLanguage": {
+    "message": "Langue"
+  }
+}

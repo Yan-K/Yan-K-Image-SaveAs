@@ -1,0 +1,152 @@
+{
+  "extName": {
+    "message": "Yan-K Image SaveAs"
+  },
+  "extDescription": {
+    "message": "Alt + nhấp để lưu ảnh với chất lượng gốc. Phím tắt tùy chỉnh, chuyển JPG/PNG/WebP/PDF, lưu tất cả thành ZIP."
+  },
+  "fmtOriginal": {
+    "message": "Gốc"
+  },
+  "menuSaveOriginal": {
+    "message": "Lưu ảnh gốc"
+  },
+  "menuSaveAs": {
+    "message": "Lưu dưới dạng $FMT$",
+    "placeholders": {
+      "fmt": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuZip": {
+    "message": "Lưu tất cả ảnh thành ZIP…"
+  },
+  "btnLeft": {
+    "message": "Nhấp chuột trái"
+  },
+  "btnMiddle": {
+    "message": "Nhấp chuột giữa"
+  },
+  "btnRight": {
+    "message": "Nhấp chuột phải"
+  },
+  "uiCancel": {
+    "message": "Hủy"
+  },
+  "uiSaveN": {
+    "message": "Lưu $N$ ảnh",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAll": {
+    "message": "Tất cả"
+  },
+  "uiSelectAll": {
+    "message": "Chọn tất cả"
+  },
+  "uiFailed": {
+    "message": "$N$ ảnh lỗi",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiUnavailable": {
+    "message": "Không dùng được trên trang này"
+  },
+  "uiNoImages": {
+    "message": "Trang này không có ảnh"
+  },
+  "optRecord": {
+    "message": "Giữ phím bổ trợ và nhấp vào đây"
+  },
+  "optNeedModifier": {
+    "message": "Nhấp trái và phải cần phím bổ trợ"
+  },
+  "optFormat": {
+    "message": "Định dạng tải xuống"
+  },
+  "optReset": {
+    "message": "Đặt lại"
+  },
+  "optQuickSave": {
+    "message": "Lưu nhanh"
+  },
+  "optPickSave": {
+    "message": "Chọn nơi lưu"
+  },
+  "optInUse": {
+    "message": "Đã được phím tắt kia sử dụng"
+  },
+  "optLocation": {
+    "message": "Vị trí tải xuống"
+  },
+  "optBrowserDefault": {
+    "message": "Mặc định của trình duyệt"
+  },
+  "optCustomFolder": {
+    "message": "Thư mục tùy chỉnh"
+  },
+  "optDownloadsPrefix": {
+    "message": "Tải xuống /"
+  },
+  "keyWin": {
+    "message": "Win"
+  },
+  "optFileName": {
+    "message": "Tên tệp"
+  },
+  "optOrigName": {
+    "message": "Tên gốc"
+  },
+  "optPrefix": {
+    "message": "Tiền tố"
+  },
+  "optSuffix": {
+    "message": "Hậu tố"
+  },
+  "tokDate": {
+    "message": "Ngày"
+  },
+  "tokTime": {
+    "message": "Giờ"
+  },
+  "tokYear": {
+    "message": "Năm"
+  },
+  "tokYear2": {
+    "message": "Năm (2 chữ số)"
+  },
+  "tokMonth": {
+    "message": "Tháng"
+  },
+  "tokDay": {
+    "message": "Ngày (DD)"
+  },
+  "tokHour": {
+    "message": "Giờ (hh)"
+  },
+  "tokMinute": {
+    "message": "Phút"
+  },
+  "tokSecond": {
+    "message": "Giây"
+  },
+  "tokSite": {
+    "message": "Trang web"
+  },
+  "tokTitle": {
+    "message": "Tiêu đề trang"
+  },
+  "optAuto": {
+    "message": "Tự động"
+  },
+  "optLanguage": {
+    "message": "Ngôn ngữ"
+  }
+}

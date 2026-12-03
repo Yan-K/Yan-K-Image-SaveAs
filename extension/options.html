@@ -1,0 +1,187 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yan-K Image SaveAs</title>
+<style>
+  :root {
+    --bg: #fff; --fg: #18181b; --muted: #71717a; --line: #e4e4e7; --chip: #f1f1f3;
+    --accent: #2563eb; --bad: #ef4444;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1d1d21; --fg: #f4f4f5; --muted: #a1a1aa; --line: #35353c; --chip: #2a2a30; --accent: #3b82f6; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px 16px; min-width: 300px; background: var(--bg); color: var(--fg);
+    font: 13px/1.45 system-ui, "Segoe UI", "Microsoft JhengHei UI", "PingFang TC", sans-serif;
+  }
+  main { max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  section { display: flex; flex-direction: column; gap: 8px; }
+  .head { display: flex; align-items: center; justify-content: space-between; min-height: 22px; }
+  h2 { margin: 0; font-size: 12px; font-weight: 600; color: var(--muted); }
+
+  .rec {
+    display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 12px;
+    border: 1.5px solid var(--line); border-radius: 12px; background: var(--chip);
+    font-size: 16px; font-weight: 600; letter-spacing: .01em; text-align: center; cursor: pointer; user-select: none;
+    transition: border-color .15s, box-shadow .15s, background-color .15s, opacity .15s;
+  }
+  .rec:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
+  .rec.recording {
+    border-color: var(--accent); background: var(--bg); color: var(--muted); font-size: 13px; font-weight: 500;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent);
+  }
+  .rec.recording.err { border-color: var(--bad); color: var(--bad); box-shadow: 0 0 0 4px color-mix(in srgb, var(--bad) 18%, transparent); }
+  .rec.saved { animation: saved .6s ease-out; }
+  .off .rec { opacity: .4; }
+  @keyframes saved { 0% { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent); } }
+
+  .switch { position: relative; width: 34px; height: 20px; flex: none; cursor: pointer; }
+  .switch input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .switch span { position: absolute; inset: 0; border-radius: 999px; background: var(--line); transition: background-color .15s; pointer-events: none; }
+  .switch span::after {
+    content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+    background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); transition: transform .15s;
+  }
+  .switch input:checked + span { background: var(--accent); }
+  .switch input:checked + span::after { transform: translateX(14px); }
+  .switch input:focus-visible + span { outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent); outline-offset: 2px; }
+
+  .seg { display: flex; gap: 2px; padding: 2px; background: var(--chip); border-radius: 8px; }
+  .seg button {
+    flex: 1; border: 0; background: transparent; color: inherit; padding: 6px 8px; border-radius: 6px;
+    font: inherit; cursor: pointer; white-space: nowrap;
+  }
+  .seg button:hover { background: color-mix(in srgb, var(--bg) 50%, transparent); }
+  .seg button.on { background: var(--bg); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.18); }
+
+  .path {
+    display: flex; align-items: center; border: 1.5px solid var(--line); border-radius: 8px; background: var(--bg);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .path:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
+  .path span { padding: 0 2px 0 10px; color: var(--muted); white-space: nowrap; }
+  .path input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: inherit; font: inherit; padding: 7px 10px 7px 4px; }
+
+  .foot { display: flex; justify-content: flex-end; margin-top: -6px; }
+  .link { border: 0; background: none; color: var(--muted); padding: 2px 4px; border-radius: 4px; font: inherit; cursor: pointer; }
+  .link:hover { color: var(--fg); background: var(--chip); }
+
+  .bar { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .bar img { width: 24px; height: 24px; }
+  .bar > span { flex: 1; min-width: 0; font-size: 14px; font-weight: 650; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lang {
+    position: relative; display: flex; align-items: center; gap: 5px; flex: none; max-width: 50%;
+    padding: 4px 8px; border-radius: 7px; color: var(--muted); cursor: pointer;
+  }
+  .lang:hover, .lang:focus-within { background: var(--chip); color: var(--fg); }
+  .lang svg { width: 15px; height: 15px; flex: none; }
+  .lang select {
+    appearance: none; border: 0; background: transparent; color: inherit; font: inherit; font-size: 12px;
+    padding: 0; min-width: 0; text-overflow: ellipsis; cursor: pointer; outline: none; field-sizing: content;
+  }
+  .lang select option { color: var(--fg); background: var(--bg); }
+
+  .name { display: flex; align-items: stretch; gap: 6px; }
+  .name input {
+    flex: 1; min-width: 0; border: 1.5px solid var(--line); border-radius: 8px; background: var(--bg); color: inherit;
+    font: 12px/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace; padding: 7px 8px; outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .name input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
+  .name input::placeholder { font-family: system-ui, "Segoe UI", "Microsoft JhengHei UI", sans-serif; color: var(--muted); }
+  .name .base {
+    flex: none; display: flex; align-items: center; padding: 0 10px; border-radius: 8px;
+    background: var(--chip); color: var(--muted); font-weight: 600; white-space: nowrap;
+  }
+  .tokens { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 6px; border-radius: 10px; background: var(--chip); }
+  .tokens button {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0;
+    border: 0; border-radius: 6px; background: var(--bg); color: inherit; padding: 5px 7px; font: inherit; cursor: pointer; text-align: start;
+  }
+  .tokens button:hover { box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .tokens code { font: 600 12px/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--accent); }
+  .tokens small { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+  .preview {
+    display: flex; align-items: center; gap: 6px; min-width: 0; padding: 0 2px; color: var(--muted);
+    font: 12px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  .preview svg { width: 14px; height: 14px; flex: none; }
+  .preview span { overflow-wrap: anywhere; color: var(--fg); }
+
+  /* toolbar popup */
+  html.popup body { width: 340px; min-width: 0; padding: 14px; }
+  html.popup main { gap: 16px; }
+  html.popup .bar { margin: -2px 0 -2px; padding-bottom: 12px; }
+  .zip {
+    display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+    padding: 10px 12px; border: 0; border-radius: 10px; background: var(--accent); color: #fff;
+    font: inherit; font-weight: 600; cursor: pointer;
+  }
+  .zip:hover { filter: brightness(1.08); }
+  .zip:disabled { background: var(--chip); color: var(--muted); cursor: default; filter: none; }
+  .zip svg { width: 16px; height: 16px; flex: none; }
+  button:focus { outline: none; }
+  button:focus-visible, .rec:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header class="bar">
+    <img src="icons/48.png" alt=""><span data-i18n="extName"></span>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>
+      <select id="lang"></select>
+    </label>
+  </header>
+
+  <button class="zip" id="zip" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>
+    <span data-i18n="menuZip"></span>
+  </button>
+
+  <section class="hk" data-key="hotkey">
+    <div class="head"><h2 data-i18n="optQuickSave"></h2><label class="switch"><input type="checkbox"><span></span></label></div>
+    <div class="rec" tabindex="0" role="button"></div>
+  </section>
+
+  <section class="hk" data-key="saveAsHotkey">
+    <div class="head"><h2 data-i18n="optPickSave"></h2><label class="switch"><input type="checkbox"><span></span></label></div>
+    <div class="rec" tabindex="0" role="button"></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="optFormat"></h2>
+    <div class="seg" id="fmt"></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="optLocation"></h2>
+    <div class="seg" id="loc">
+      <button type="button" data-v="default" data-i18n="optBrowserDefault"></button>
+      <button type="button" data-v="custom" data-i18n="optCustomFolder"></button>
+    </div>
+    <label class="path" id="pathRow" hidden><span data-i18n="optDownloadsPrefix"></span><input id="folder" spellcheck="false" placeholder="Images" maxlength="120"></label>
+  </section>
+
+  <section id="naming">
+    <h2 data-i18n="optFileName"></h2>
+    <div class="name">
+      <input id="prefix" spellcheck="false" autocomplete="off" maxlength="80" data-ph="optPrefix">
+      <span class="base" data-i18n="optOrigName"></span>
+      <input id="suffix" spellcheck="false" autocomplete="off" maxlength="80" data-ph="optSuffix">
+    </div>
+    <div class="tokens" id="tokens" hidden></div>
+    <div class="preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><span id="preview"></span></div>
+  </section>
+
+  <div class="foot"><button class="link" id="reset" data-i18n="optReset"></button></div>
+</main>
+<script src="shared.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
