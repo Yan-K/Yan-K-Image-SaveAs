@@ -45,7 +45,9 @@ async function onMenuClicked(info, tab) {
   } catch { /* no content script here, e.g. a PDF viewer or a restricted page */ }
   // nothing found under the cursor (or no content script): use the image the browser saw
   if (!(res && res.ok) && info.srcUrl) {
-    handleSave({ item: { url: info.srcUrl, fallbacks: [] }, format }, { tab, frameId: info.frameId }).catch(() => {});
+    let filename;
+    if (/^https?:/.test(info.srcUrl)) try { filename = decodeURIComponent(new URL(info.srcUrl).pathname.split('/').pop()) || undefined; } catch { /* keep none */ }
+    handleSave({ item: { url: info.srcUrl, filename, fallbacks: [] }, format }, { tab, frameId: info.frameId }).catch(() => {});
   }
 }
 
@@ -71,50 +73,24 @@ function pageCtx(sender, msg) {
   return { site: YK.siteOf(tab.url) || YK.siteOf(page.url), title: tab.title || page.title || '' };
 }
 
-// url -> { name, ctx }: the filename hook below must hand our name back,
-// otherwise the browser falls back to its own (a GUID for blob: and data: URLs)
-const requested = new Map();
 const KNOWN_EXT = /\.(jpe?g|jfif|png|gif|webp|avif|bmp|svg|ico|tiff?|heic|heif|jxl|apng|mp4|webm|mov|m4v|ogv|pdf|zip)$/i;
 
+// The full path (folder, prefix, suffix) is decided here, before the download starts.
+// No downloads.onDeterminingFilename listener: while any extension has one, the browser
+// can drop the names other extensions give their downloads (blob: files end up as GUIDs).
 async function startDownload(url, filename, saveAs, ctx) {
-  const opts = { url, saveAs: !!saveAs, conflictAction: 'uniquify' };
-  const name = sanitize(filename);
-  if (name) opts.filename = name;
-  requested.set(url, { name, ctx: { ...ctx, date: new Date() } });
-  try {
-    return await chrome.downloads.download(opts);
-  } catch (e) {
-    if (opts.filename) {
-      delete opts.filename; // invalid name: let the browser choose one
-      requested.set(url, { name: undefined, ctx: { ...ctx, date: new Date() } });
-      try { return await chrome.downloads.download(opts); } catch (e2) { e = e2; }
-    }
-    requested.delete(url);
-    throw e;
+  const s = await chrome.storage.sync.get({ folder: '', namePrefix: '', nameSuffix: '' }).catch(() => ({}));
+  const name = sanitize(filename) || 'image';
+  const tries = [YK.buildPath(name, { folder: '', namePrefix: '', nameSuffix: '', ...s }, { ...ctx, date: new Date() }), name, undefined]
+    .filter((n, i, a) => a.indexOf(n) === i);
+  let err;
+  for (const n of tries) {
+    // a name the browser rejects: try a plainer one, then let the browser choose
+    try { return await chrome.downloads.download({ url, saveAs: !!saveAs, conflictAction: 'uniquify', ...(n ? { filename: n } : {}) }); }
+    catch (e) { err = e; }
   }
+  throw err;
 }
-
-// Folder, prefix and suffix. Browsers only allow paths inside their own download folder,
-// so the custom folder is a subfolder there. Applied here so it also covers names the browser picks.
-function onDeterminingFilename(item, suggest) {
-  if (item.byExtensionId !== chrome.runtime.id) return;
-  const req = requested.get(item.url) || { ctx: { date: new Date() } };
-  requested.delete(item.url);
-  const browserName = item.filename.split(/[\\/]/).pop();
-  let name = req.name || browserName;
-  if (req.name && !KNOWN_EXT.test(name)) {
-    // our guess had no usable extension (e.g. ".../images?q=..."): take the one the browser found from the MIME type
-    const ext = (browserName.match(KNOWN_EXT) || [''])[0];
-    if (ext) name = name.replace(/\.[a-z0-9]{1,5}$/i, '') + ext;
-  }
-  chrome.storage.sync.get({ folder: '', namePrefix: '', nameSuffix: '' }).then(
-    s => suggest({ filename: YK.buildPath(name, s, req.ctx), conflictAction: 'uniquify' }),
-    () => suggest({ filename: name, conflictAction: 'uniquify' }));
-  return true;
-}
-
-// Registered for good: a listener added just before downloads.download() isn't in place in time.
-chrome.downloads.onDeterminingFilename.addListener(onDeterminingFilename);
 
 chrome.downloads.onChanged.addListener(delta => {
   if (!delta.state) return;
@@ -223,7 +199,8 @@ function revoke(url) {
 
 async function handleSave(msg, sender) {
   const { item } = msg;
-  if (msg.format === 'original' && !item.url.startsWith('data:')) {
+  // direct only when the name already says what the file is; otherwise fetch it and read the type from the bytes
+  if (msg.format === 'original' && !item.url.startsWith('data:') && KNOWN_EXT.test(item.filename || '')) {
     // let the browser download it directly: streams, keeps cookies, fastest
     const id = await startDownload(item.url, item.filename, msg.saveAs, pageCtx(sender, msg));
     pending.set(id, { msg, sender });
