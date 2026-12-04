@@ -2,6 +2,9 @@
 // decodes, re-encodes (JPG / PNG / WebP / PDF) and builds ZIP files.
 
 const MAX_SIDE = 16384;
+
+// in Firefox this runs inside the background page, which can't message itself
+const toBackground = msg => globalThis.YKBackground ? globalThis.YKBackground(msg) : chrome.runtime.sendMessage(msg);
 const MIME = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
 
 // ---------- fetching ----------
@@ -39,7 +42,7 @@ async function getBytes(item, jobId) {
   }
   // last resort: the page fetches it with its own cookies
   for (const u of urls) {
-    const res = await chrome.runtime.sendMessage({ type: 'pageFetch', jobId, url: u }).catch(() => null);
+    const res = await toBackground({ type: 'pageFetch', jobId, url: u }).catch(() => null);
     if (res && res.dataUrl) return await (await fetch(res.dataUrl)).blob();
   }
   throw new Error('fetch failed');
@@ -242,7 +245,7 @@ async function opZip({ jobId, items, format, zipName }) {
         failed++;
       }
       done++;
-      chrome.runtime.sendMessage({ type: 'zipProgress', jobId, done, total: items.length }).catch(() => {});
+      toBackground({ type: 'zipProgress', jobId, done, total: items.length }).catch(() => {});
     }
   }
   await Promise.all(Array.from({ length: Math.min(4, items.length) }, worker));
@@ -251,10 +254,18 @@ async function opZip({ jobId, items, format, zipName }) {
   return { blobUrl: URL.createObjectURL(buildZip(files)), filename: zipName, failed };
 }
 
+function runJob(msg) {
+  if (msg.op === 'revoke') { URL.revokeObjectURL(msg.url); return Promise.resolve(); }
+  const op = msg.op === 'zip' ? opZip : opConvert;
+  return op(msg).catch(err => ({ error: String(err && err.message || err) }));
+}
+
+// Chrome / Edge: an offscreen document the service worker talks to by message.
+// Firefox: no offscreen documents, but its background is a page that can do this itself,
+// so this file is loaded there too and the background calls runJob directly.
+globalThis.YKOffscreen = runJob;
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (!msg || msg.target !== 'offscreen') return;
-  if (msg.op === 'revoke') { URL.revokeObjectURL(msg.url); return; }
-  const op = msg.op === 'zip' ? opZip : opConvert;
-  op(msg).then(sendResponse, err => sendResponse({ error: String(err && err.message || err) }));
-  return true;
+  runJob(msg).then(sendResponse);
+  return msg.op !== 'revoke';
 });

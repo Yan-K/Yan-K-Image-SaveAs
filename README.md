@@ -2,7 +2,7 @@
 
 <h1 align="center">Yan-K Image SaveAs</h1>
 
-<p align="center">Alt + click any image to save it at original quality.<br>Works on Edge and Chrome, including the sites where other image savers do nothing.</p>
+<p align="center">Alt + click any image to save it at original quality.<br>Works on Edge, Chrome and Firefox, including the sites where other image savers do nothing.</p>
 
 <p align="center"><img src="docs/hotkey.png" width="820" alt="Alt + click on an image hidden under an overlay: the image is outlined in green and saved"></p>
 
@@ -32,13 +32,27 @@
 
 ## Install
 
-1. Download the `Yan-K-Image-SaveAs-v….zip` file from the [latest release](https://github.com/Yan-K/Yan-K-Image-SaveAs/releases/latest) and unzip it.
+### Edge and Chrome
+
+1. Download `Yan-K-Image-SaveAs-v….zip` from the [latest release](https://github.com/Yan-K/Yan-K-Image-SaveAs/releases/latest) and unzip it.
 2. Open `edge://extensions` (or `chrome://extensions`).
 3. Turn on **Developer mode**.
 4. Click **Load unpacked** and select the unzipped folder.
 5. Optional: pin the extension to open its settings with one click.
 
 You can also clone this repository and load the `extension` folder directly.
+
+### Firefox
+
+Firefox 140 or later. Firefox only keeps unsigned extensions until it restarts, so this is for trying it out:
+
+1. Download `Yan-K-Image-SaveAs-v…-firefox.zip` from the [latest release](https://github.com/Yan-K/Yan-K-Image-SaveAs/releases/latest).
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Click **Load Temporary Add-on…** and select the zip.
+
+## Building
+
+`python build.py` writes both packages to `dist/`. The `extension` folder is the Edge and Chrome version. The Firefox package uses the same files with a different manifest, because Firefox runs the background as a page instead of a service worker.
 
 ## Usage
 
@@ -70,7 +84,7 @@ For example, a prefix of `{site}_` and a suffix of `_{date}` turn `photo.jpg` in
 ## Notes
 
 - **Custom folders.** Browsers only let extensions save inside the download folder, so a custom folder is a subfolder there. To save anywhere else, use the "choose where to save" hotkey.
-- **Pages where extensions can't run.** Browser pages (`edge://`, `chrome://`) and the extension stores block all extensions.
+- **Pages where extensions can't run.** Browser pages (`edge://`, `chrome://`, `about:`) and the extension stores block all extensions.
 - **Privacy.** No analytics and no remote servers. The only requests the extension makes are for the images you save. Settings are kept in your browser's synced storage.
 
 ## License

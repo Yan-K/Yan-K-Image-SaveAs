@@ -1,4 +1,5 @@
-importScripts('shared.js');
+// Chrome / Edge run this as a service worker; Firefox loads shared.js, offscreen.js and this file in its background page
+if (typeof importScripts === 'function') importScripts('shared.js');
 
 const pending = new Map();       // downloadId -> direct download to retry if it fails
 const blobDownloads = new Map(); // downloadId -> offscreen blob URL to revoke
@@ -114,11 +115,13 @@ chrome.downloads.onChanged.addListener(delta => {
         if (p.sender.tab) toTab(p.sender.tab.id, p.sender.frameId, { type: 'failed' }).catch(() => {});
         return;
       }
-      chrome.downloads.erase({ id: delta.id }).catch(() => {});
-      // the browser's own request failed (usually hotlink protection): fetch it ourselves
-      runConvert(p.msg, p.sender).catch(() => {
-        if (p.sender.tab) toTab(p.sender.tab.id, p.sender.frameId, { type: 'failed' }).catch(() => {});
-      });
+      // the browser's own request failed (usually hotlink protection): fetch it ourselves.
+      // Firefox leaves an empty file behind until the download is cancelled; clear it so the retry gets the same name
+      chrome.downloads.cancel(delta.id).catch(() => {})
+        .then(() => chrome.downloads.erase({ id: delta.id }).catch(() => {}))
+        .then(() => runConvert(p.msg, p.sender)).catch(() => {
+          if (p.sender.tab) toTab(p.sender.tab.id, p.sender.frameId, { type: 'failed' }).catch(() => {});
+        });
     });
   }
 });
@@ -127,6 +130,7 @@ chrome.downloads.onChanged.addListener(delta => {
 
 let creating = null;
 async function ensureOffscreen() {
+  if (!chrome.offscreen) return; // Firefox: offscreen.js runs in this page
   if (creating) return creating;
   const has = await chrome.runtime.getContexts({ contextTypes: ['OFFSCREEN_DOCUMENT'] });
   if (has.length) return;
@@ -152,7 +156,7 @@ async function addRefererRule(urls, referrer) {
         id,
         priority: 1,
         action: { type: 'modifyHeaders', requestHeaders: [{ header: 'Referer', operation: 'set', value: referrer }] },
-        condition: { requestDomains: hosts, initiatorDomains: [chrome.runtime.id], tabIds: [chrome.tabs.TAB_ID_NONE] }
+        condition: { requestDomains: hosts, initiatorDomains: [new URL(chrome.runtime.getURL('/')).hostname], tabIds: [chrome.tabs.TAB_ID_NONE] }
       }]
     });
     return id;
@@ -165,13 +169,15 @@ function dropRule(id) {
   if (id) chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: [id] }).catch(() => {});
 }
 
+const toOffscreen = msg => globalThis.YKOffscreen ? globalThis.YKOffscreen(msg) : chrome.runtime.sendMessage(msg);
+
 async function offscreenJob(sender, urls, referrer, payload) {
   await ensureOffscreen();
   const jobId = crypto.randomUUID();
   jobs.set(jobId, { tabId: sender.tab && sender.tab.id, frameId: sender.frameId || 0 });
   const ruleId = await addRefererRule(urls, referrer);
   try {
-    const call = chrome.runtime.sendMessage({ target: 'offscreen', jobId, ...payload });
+    const call = toOffscreen({ target: 'offscreen', jobId, ...payload });
     // a single image never takes this long; don't leave the highlight pulsing forever
     const res = payload.op === 'zip' ? await call
       : await Promise.race([call, new Promise(r => setTimeout(() => r({ error: 'timeout' }), 90000))]);
@@ -194,7 +200,7 @@ async function runConvert(msg, sender) {
 }
 
 function revoke(url) {
-  chrome.runtime.sendMessage({ target: 'offscreen', op: 'revoke', url }).catch(() => {});
+  toOffscreen({ target: 'offscreen', op: 'revoke', url }).catch(() => {});
 }
 
 async function handleSave(msg, sender) {
@@ -221,6 +227,15 @@ async function handleZip(msg, sender) {
 
 // ---------- messaging ----------
 
+// requests from the offscreen side: fetch through the page, ZIP progress for the picker
+async function fromOffscreen(msg) {
+  const job = jobs.get(msg.jobId);
+  if (!job || job.tabId == null) return null;
+  if (msg.type === 'zipProgress') { toTab(job.tabId, job.frameId, msg).catch(() => {}); return null; }
+  return toTab(job.tabId, job.frameId, { type: 'fetchAsDataUrl', url: msg.url }).catch(() => null);
+}
+globalThis.YKBackground = fromOffscreen;
+
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!msg || msg.target === 'offscreen') return;
 
@@ -232,21 +247,14 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     handleZip(msg, sender).then(r => sendResponse({ ok: true, ...r }), e => sendResponse({ ok: false, error: String(e) }));
     return true;
   }
-  if (msg.type === 'pageFetch') {
-    const job = jobs.get(msg.jobId);
-    if (!job || job.tabId == null) { sendResponse(null); return; }
-    toTab(job.tabId, job.frameId, { type: 'fetchAsDataUrl', url: msg.url }).then(sendResponse, () => sendResponse(null));
-    return true;
+  if (msg.type === 'pageFetch' || msg.type === 'zipProgress') {
+    fromOffscreen(msg).then(sendResponse);
+    return msg.type === 'pageFetch';
   }
   if (msg.type === 'locale') {
     // content scripts can't read the extension's locale files themselves
     YK.readLocale(msg.lang).then(sendResponse, () => sendResponse(null));
     return true;
-  }
-  if (msg.type === 'zipProgress') {
-    const job = jobs.get(msg.jobId);
-    if (job && job.tabId != null) toTab(job.tabId, job.frameId, msg).catch(() => {});
-    return;
   }
 });
 

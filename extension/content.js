@@ -438,17 +438,20 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
       if (this.host && this.host.isConnected) return this.layer;
       this.host = document.createElement('yank-image-saveas');
       const root = this.host.attachShadow({ mode: 'open' });
-      root.innerHTML = `<style>${CSS}</style><div class="layer" dir="${YK.msg('@@bidi_dir')}"></div>`;
-      this.layer = root.querySelector('.layer');
+      const style = document.createElement('style');
+      style.textContent = CSS;
+      this.layer = document.createElement('div');
+      this.layer.className = 'layer';
+      this.layer.dir = YK.msg('@@bidi_dir');
+      root.append(style, this.layer);
       (document.documentElement || document.body).appendChild(this.host);
       return this.layer;
     }
   };
 
+  // markup here is our own, with page-supplied text passed through esc()
   function h(html) {
-    const t = document.createElement('template');
-    t.innerHTML = html.trim();
-    return t.content.firstElementChild;
+    return document.importNode(new DOMParser().parseFromString(html.trim(), 'text/html').body.firstElementChild, true);
   }
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -639,7 +642,7 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
       go.style.background = '';
       const failed = res && res.ok ? res.failed + (chosen.length - items.length) : chosen.length;
       if (res && res.ok && !failed) {
-        go.innerHTML = ICON.tick.replace('<svg', '<svg style="width:16px;height:16px;vertical-align:-3px"');
+        go.replaceChildren(h(ICON.tick.replace('<svg', '<svg style="width:16px;height:16px;vertical-align:-3px"')));
         setTimeout(close, 650);
       } else {
         go.classList.add('bad');
