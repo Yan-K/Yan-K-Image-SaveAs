@@ -10,7 +10,7 @@
 
 - **One-click saving.** Hold the hotkey and click an image. A green outline means it was saved, a red one means it failed.
 - **It finds hidden images.** Images behind transparent overlays (X/Twitter, Instagram), CSS backgrounds, `<canvas>`, `blob:` images, shadow DOM and iframes all work.
-- **Original quality on social sites.** X/Twitter (`name=orig`), Pinterest (`/originals/`), Reddit (`i.redd.it`), Bluesky (full size), Plurk (full-size photos and avatars) and Wikimedia (no thumbnails). Instagram and Facebook use signed URLs, so the largest size the page offers is saved.
+- **Original quality on social sites.** X/Twitter (`name=orig`), Pinterest (`/originals/`), Reddit (`i.redd.it`), Bluesky (full size), Plurk (full-size photos and avatars), Wikimedia (no thumbnails), and Mastodon and Misskey on any server (the file behind the preview). An image that links straight to an image file saves the linked one. Instagram and Facebook use signed URLs, so the largest size the page offers is saved.
 - **Two hotkeys.**
   - Quick save (default `Alt + Left click`) saves straight to your download folder.
   - Choose where to save (default `Ctrl + Alt + Left click`) opens the Save As dialog first.

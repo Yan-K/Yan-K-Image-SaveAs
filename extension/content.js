@@ -271,6 +271,25 @@
       return { url: u.href };
     }
 
+    // Mastodon (any instance, remote cache included): .../media_attachments/files/<id>/small/<name>.
+    // A video's preview has another extension than the original, so check the guess loads.
+    if (/\/media_attachments\/files\/(?:\d+\/)+small\/[^/]+$/.test(u.pathname)) {
+      u.pathname = u.pathname.replace(/\/small\/(?=[^/]+$)/, '/original/');
+      return { url: u.href, probe: true };
+    }
+
+    // Misskey media proxy (any instance): /proxy/<name>.webp?url=<file>,
+    // and misskey.io's proxy.misskeyusercontent.jp/image/<host%2Fpath>
+    let inner = null;
+    if (/^\/proxy\/[^/]+$/.test(u.pathname)) inner = u.searchParams.get('url');
+    else if (/^proxy\.misskeyusercontent\.\w+$/.test(host) && u.pathname.startsWith('/image/')) {
+      try { inner = 'https://' + decodeURIComponent(u.pathname.slice(7)); } catch { /* malformed */ }
+    }
+    if (inner && /^https?:\/\/[^/]+\/./.test(inner) && inner !== url) {
+      const up = upgrade(inner);
+      return { ...up, fallbacks: [...(up.fallbacks || []), inner].filter(f => f !== up.url) };
+    }
+
     return { url };
   }
 
@@ -323,20 +342,77 @@
     return Promise.all(tries).then(ok => urls[ok.indexOf(true)] || null);
   }
 
-  // page URL -> what the extension should fetch
-  async function prepare(url) {
+  // An image wrapped in a link straight to an image file (Mastodon, blogs, forums):
+  // the link is usually the full-size one.
+  function linkedImage(el, url) {
+    if (!el || !el.closest || el.tagName === 'VIDEO') return null;
+    const a = el.closest('a[href]');
+    if (!a) return null;
+    const href = abs(a.getAttribute('href'));
+    if (!href || href === url || !/^https?:/.test(href)) return null;
+    let name;
+    try { name = decodeURIComponent(new URL(href).pathname.split('/').pop()); } catch { return null; }
+    // MediaWiki's /wiki/File:Foo.jpg is a page, not the file
+    return IMAGE_EXT.test(name) && !name.includes(':') ? href : null;
+  }
+
+  // Misskey (and forks) show a thumbnail whose file name shares nothing with the original,
+  // so ask the instance's public API which file of the note it belongs to.
+  const mkNotes = new Map(); // note id -> Promise<files[]>
+  function misskeyFiles(id) {
+    if (!mkNotes.has(id)) {
+      const ctl = new AbortController();
+      setTimeout(() => ctl.abort(), 5000);
+      mkNotes.set(id, fetch(`${location.origin}/api/notes/show`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ noteId: id }), signal: ctl.signal
+      }).then(r => r.ok ? r.json() : null).then(n => {
+        const out = [];
+        for (const x of [n, n && n.renote, n && n.reply, n && n.renote && n.renote.renote]) if (x && x.files) out.push(...x.files);
+        return out;
+      }).catch(() => { mkNotes.delete(id); return []; }));
+    }
+    return mkNotes.get(id);
+  }
+
+  async function misskeyOriginal(el, url) {
+    if (!el || !el.closest || !document.querySelector('meta[name="instance_url"], meta[name="application-name"][content="Misskey" i]')) return null;
+    const art = el.closest('article');
+    if (!art) return null;
+    const ids = [];
+    for (const a of art.querySelectorAll('a[href]')) {
+      let u;
+      try { u = new URL(a.href); } catch { continue; }
+      const m = u.origin === location.origin && u.pathname.match(/^\/notes\/(\w+)$/);
+      if (m && !ids.includes(m[1])) ids.push(m[1]);
+    }
+    const here = location.pathname.match(/^\/notes\/(\w+)$/);
+    if (here && !ids.includes(here[1])) ids.push(here[1]);
+    for (const id of ids.slice(0, 4)) {
+      const f = (await misskeyFiles(id)).find(f => f.thumbnailUrl === url || f.url === url);
+      if (f) return f.url && f.url !== url ? f.url : null;
+    }
+    return null;
+  }
+
+  // page URL -> what the extension should fetch; el is the element it came from, when known
+  async function prepare(url, el) {
     if (url.startsWith('blob:')) {
       const data = await fetchAsDataUrl(url);
       return { url: data, fallbacks: [], filename: guessFilename(data) };
     }
     if (url.startsWith('data:')) return { url, fallbacks: [], filename: guessFilename(url) };
-    const up = upgrade(url);
+    const start = (await misskeyOriginal(el, url).catch(() => null)) || linkedImage(el, url) || url;
+    const up = upgrade(start);
+    const extra = start === url ? [] : [start, upgrade(url).url];
     if (up.probe) {
-      // several possible originals: use the first one that actually loads
+      // several possible originals: use the first one that actually loads.
+      // A lone guess that doesn't load is dropped for what the page shows.
       const found = await firstLoadable([up.url, ...(up.fallbacks || [])]);
       if (found) up.url = found;
+      else if (!(up.fallbacks || []).length) up.url = start;
     }
-    const fallbacks = [...(up.fallbacks || []), url].filter((u, i, a) => u !== up.url && a.indexOf(u) === i);
+    const fallbacks = [...(up.fallbacks || []), ...extra, url].filter((u, i, a) => u !== up.url && a.indexOf(u) === i);
     return {
       url: up.url,
       fallbacks,
@@ -536,7 +612,7 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
         format = await chrome.storage.sync.get({ clickFormat: 'original' })
           .then(s => s.clickFormat, () => settings.clickFormat) || 'original';
       }
-      const item = await prepare(hit.url);
+      const item = await prepare(hit.url, hit.el);
       if (hit.video) format = 'original'; // videos can't be converted
       const res = await chrome.runtime.sendMessage({ type: 'save', item, format, saveAs, page: pageInfo() });
       m.done(!!(res && res.ok));
@@ -629,7 +705,7 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
       };
       const items = [];
       for (const s of chosen) {
-        try { items.push(await prepare(s.hit.url)); } catch { /* skip unreadable blob */ }
+        try { items.push(await prepare(s.hit.url, s.hit.el)); } catch { /* skip unreadable blob */ }
       }
       const d = new Date();
       const p2 = n => String(n).padStart(2, '0');

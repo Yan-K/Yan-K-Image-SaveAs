@@ -12,3 +12,7 @@ dist/
 
 # Chrome Web Store assets (kept local)
 store/
+
+# local dev: tests, portable Firefox, handoff notes
+dev/
+CLAUDE.md
