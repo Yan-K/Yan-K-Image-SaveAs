@@ -34,6 +34,11 @@
 
 ### Edge and Chrome
 
+- [Chrome Web Store](https://chromewebstore.google.com/detail/yan-k-image-saveas/bnliimbbbgffenenegbcnfmlohhflcin)
+- [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/yank-image-saveas/bbdcbhndjaoindgeidnmploeghjkcpce)
+
+To install from the zip instead:
+
 1. Download `Yan-K-Image-SaveAs-v….zip` from the [latest release](https://github.com/Yan-K/Yan-K-Image-SaveAs/releases/latest) and unzip it.
 2. Open `edge://extensions` (or `chrome://extensions`).
 3. Turn on **Developer mode**.
